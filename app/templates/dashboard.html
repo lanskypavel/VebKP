@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-intro">
+    <p class="eyebrow">Панель</p>
+    <h1>Обзор проектов, задач и выполнения спринтов</h1>
+    <p class="section-copy">Отслеживайте текущую нагрузку, статусы задач и быстро переходите к активным проектам.</p>
+</section>
+
+<section id="stats-grid" class="stats-grid"></section>
+
+<section class="dashboard-columns">
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Проекты</p>
+                <h2>Недавние проекты</h2>
+            </div>
+            <a href="{{ url_for('main.projects_page') }}" class="text-link">Открыть все</a>
+        </div>
+        <div id="recent-projects" class="card-list"></div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Спринты</p>
+                <h2>Последняя активность спринтов</h2>
+            </div>
+        </div>
+        <div id="recent-sprints" class="card-list"></div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

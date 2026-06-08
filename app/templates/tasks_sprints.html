@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-intro">
+    <p class="eyebrow">Обзор</p>
+    <h1>Задачи и спринты</h1>
+    <p class="section-copy">Общий список задач и спринтов по всем доступным проектам.</p>
+</section>
+
+<section class="panel overview-toolbar">
+    <label>
+        Проект
+        <select id="project-filter">
+            <option value="">Все проекты</option>
+        </select>
+    </label>
+    <label>
+        Статус задач
+        <select id="status-filter">
+            <option value="">Все статусы</option>
+            <option value="todo">К выполнению</option>
+            <option value="in progress">В работе</option>
+            <option value="done">Готово</option>
+        </select>
+    </label>
+    <div class="overview-totals" id="overview-totals"></div>
+</section>
+
+<section class="overview-grid">
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Задачи</p>
+                <h2>Список задач</h2>
+            </div>
+        </div>
+        <div id="overview-task-list" class="card-list"></div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Спринты</p>
+                <h2>Список спринтов</h2>
+            </div>
+        </div>
+        <div id="overview-sprint-list" class="card-list"></div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tasks_sprints.js') }}"></script>
+{% endblock %}

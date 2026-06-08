@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-intro">
+    <p class="eyebrow">Профиль</p>
+    <h1>Аккаунт пользователя и сводка нагрузки</h1>
+    <p class="section-copy">Просматривайте свою роль, текущий объем работы и общую статистику по проектам и спринтам.</p>
+</section>
+
+<section class="detail-grid">
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Аккаунт</p>
+                <h2>Данные профиля</h2>
+            </div>
+        </div>
+        <div id="profile-card" class="card-list"></div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Статистика</p>
+                <h2>Личные показатели</h2>
+            </div>
+        </div>
+        <div id="profile-stats" class="stats-grid compact-grid"></div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}

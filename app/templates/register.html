@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="auth-layout">
+    <div class="panel auth-panel">
+        <p class="eyebrow">Создание аккаунта</p>
+        <h1>Планируйте задачи, проекты и спринты</h1>
+        <p class="section-copy">Первый зарегистрированный пользователь получает роль <strong>admin</strong>. Все следующие пользователи создаются с ролью <strong>user</strong>.</p>
+
+        <form id="auth-form" class="stack-form" data-mode="register">
+            <label>
+                Имя пользователя
+                <input type="text" name="username" placeholder="Минимум 3 символа" required>
+            </label>
+            <label>
+                Пароль
+                <input type="password" name="password" placeholder="Минимум 6 символов" required>
+            </label>
+            <button type="submit" class="primary-button">Зарегистрироваться</button>
+        </form>
+
+        <p class="form-footer">
+            Уже зарегистрированы?
+            <a href="{{ url_for('main.login_page') }}">Перейти ко входу</a>
+        </p>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

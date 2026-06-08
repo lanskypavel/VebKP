@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-intro">
+    <p class="eyebrow">Страница спринта</p>
+    <h1 id="sprint-title">Детали спринта</h1>
+    <p class="section-copy" id="sprint-subtitle">Загрузка деталей спринта...</p>
+</section>
+
+<section class="detail-grid">
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Настройки спринта</p>
+                <h2>Редактировать спринт</h2>
+            </div>
+        </div>
+        <form id="sprint-update-form" class="stack-form">
+            <label>
+                Название
+                <input type="text" name="title" required>
+            </label>
+            <div class="inline-grid">
+                <label>
+                    Дата начала
+                    <input type="date" name="start_date" required>
+                </label>
+                <label>
+                    Дата окончания
+                    <input type="date" name="end_date" required>
+                </label>
+            </div>
+            <div class="button-row">
+                <button type="submit" class="primary-button">Сохранить спринт</button>
+                <button type="button" class="danger-button" id="delete-sprint-button">Удалить спринт</button>
+            </div>
+        </form>
+        <div id="sprint-stats" class="stats-grid compact-grid"></div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Бэклог</p>
+                <h2>Добавить задачу в спринт</h2>
+            </div>
+        </div>
+        <div id="backlog-list" class="card-list"></div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <div>
+            <p class="eyebrow">Бэклог активного спринта</p>
+            <h2>Задачи внутри спринта</h2>
+        </div>
+    </div>
+    <div id="sprint-task-list" class="card-list"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.SPRINT_PAGE_CONFIG = {
+        projectId: {{ project_id }},
+        sprintId: {{ sprint_id }}
+    };
+</script>
+<script src="{{ url_for('static', filename='js/sprint.js') }}"></script>
+{% endblock %}

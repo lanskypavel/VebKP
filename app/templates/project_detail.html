@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-intro">
+    <p class="eyebrow">Детали проекта</p>
+    <h1 id="project-title">Рабочая область проекта</h1>
+    <p class="section-copy" id="project-description">Загрузка информации о проекте...</p>
+    <div id="active-sprint-banner"></div>
+</section>
+
+<section class="detail-grid">
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Настройки проекта</p>
+                <h2>Редактировать проект</h2>
+            </div>
+        </div>
+        <form id="project-update-form" class="stack-form">
+            <label>
+                Название
+                <input type="text" name="title" required>
+            </label>
+            <label>
+                Описание
+                <textarea name="description" rows="4"></textarea>
+            </label>
+            <div class="button-row">
+                <button type="submit" class="primary-button">Сохранить изменения</button>
+                <button type="button" class="danger-button" id="delete-project-button">Удалить проект</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Задачи</p>
+                <h2>Создать задачу</h2>
+            </div>
+        </div>
+        <form id="task-form" class="stack-form">
+            <label>
+                Название
+                <input type="text" name="title" required>
+            </label>
+            <label>
+                Описание
+                <textarea name="description" rows="4"></textarea>
+            </label>
+            <label>
+                Статус
+                <select name="status">
+                    <option value="todo">К выполнению</option>
+                    <option value="in progress">В работе</option>
+                    <option value="done">Готово</option>
+                </select>
+            </label>
+            <button type="submit" class="primary-button">Добавить задачу</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Спринты</p>
+                <h2>Создать спринт</h2>
+            </div>
+        </div>
+        <form id="sprint-form" class="stack-form">
+            <label>
+                Название
+                <input type="text" name="title" required>
+            </label>
+            <div class="inline-grid">
+                <label>
+                    Дата начала
+                    <input type="date" name="start_date" required>
+                </label>
+                <label>
+                    Дата окончания
+                    <input type="date" name="end_date" required>
+                </label>
+            </div>
+            <button type="submit" class="primary-button">Создать спринт</button>
+        </form>
+    </div>
+</section>
+
+<section class="detail-grid lower-grid">
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Задачи</p>
+                <h2>Бэклог задач</h2>
+            </div>
+        </div>
+        <div id="task-list" class="card-list"></div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Спринты</p>
+                <h2>Список спринтов проекта</h2>
+            </div>
+        </div>
+        <div id="sprint-list" class="card-list"></div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.PROJECT_PAGE_CONFIG = {
+        projectId: {{ project_id }}
+    };
+</script>
+<script src="{{ url_for('static', filename='js/project_detail.js') }}"></script>
+{% endblock %}

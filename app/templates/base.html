@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | Планировщик спринтов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand-block">
+            <a href="{{ url_for('main.dashboard_page') if current_user.is_authenticated else url_for('main.login_page') }}" class="brand-link">Планировщик спринтов</a>
+            <p class="brand-caption">Управление проектами, задачами и спринтами</p>
+        </div>
+
+        {% if current_user.is_authenticated %}
+            <nav class="main-nav">
+                <a href="{{ url_for('main.dashboard_page') }}" class="{{ 'active' if request.path == url_for('main.dashboard_page') else '' }}">Панель</a>
+                <a href="{{ url_for('main.projects_page') }}" class="{{ 'active' if request.path == url_for('main.projects_page') else '' }}">Проекты</a>
+                <a href="{{ url_for('main.tasks_sprints_page') }}" class="{{ 'active' if request.path == url_for('main.tasks_sprints_page') else '' }}">Задачи и спринты</a>
+                <a href="{{ url_for('main.profile_page') }}" class="{{ 'active' if request.path == url_for('main.profile_page') else '' }}">Профиль</a>
+                <button type="button" class="ghost-button" id="logout-button">Выйти</button>
+            </nav>
+        {% endif %}
+    </header>
+
+    <main class="page-shell">
+        <section id="page-alert" class="alert hidden"></section>
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+        window.APP_CONFIG = {
+            currentUser: {{ current_user.to_dict() | tojson if current_user.is_authenticated else 'null' }},
+            isAuthenticated: {{ current_user.is_authenticated | tojson }}
+        };
+    </script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-intro">
+    <p class="eyebrow">Проекты</p>
+    <h1>Управление проектами и бэклогами для спринтов</h1>
+    <p class="section-copy">Создайте проект, откройте его страницу, управляйте задачами, назначайте их в спринты и отслеживайте прогресс.</p>
+</section>
+
+<section class="projects-layout">
+    <aside class="panel form-panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Новый проект</p>
+                <h2>Создать рабочую область</h2>
+            </div>
+        </div>
+        <form id="project-form" class="stack-form">
+            <label>
+                Название
+                <input type="text" name="title" placeholder="Название проекта" required>
+            </label>
+            <label>
+                Описание
+                <textarea name="description" rows="5" placeholder="Краткое описание проекта"></textarea>
+            </label>
+            <button type="submit" class="primary-button">Создать проект</button>
+        </form>
+    </aside>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Портфель</p>
+                <h2>Доступные проекты</h2>
+            </div>
+        </div>
+        <div id="tasks" class="anchor-offset"></div>
+        <div id="projects-list" class="card-list"></div>
+        <div id="sprints" class="anchor-offset"></div>
+    </section>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/projects.js') }}"></script>
+{% endblock %}
